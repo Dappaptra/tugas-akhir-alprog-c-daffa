@@ -1,5 +1,4 @@
 #include <stdio.h>
-#define MAX 20
 
 typedef struct {
     int kode;
@@ -29,18 +28,18 @@ void cetakInfo(int jenis, int nilai) {
     }
 }
 
-void tambahData(Konten d[], int *n) {
-    if (*n >= MAX) {
-        printf("\nKapasitas penuh! Maksimal %d data.\n", MAX);
-        return;
+int tambahData(Konten d[], int n) {
+    if (n >= 50) {
+        printf("\nKapasitas penuh! Maksimal 50 data.\n");
+        return n;
     }
 
     Konten baru;
     int duplikat;
-    
+
     printf("\n=== TAMBAH DATA ===\n");
 
-     do {
+    do {
         duplikat = 0;
 
         printf("Kode (>0): ");
@@ -50,7 +49,7 @@ void tambahData(Konten d[], int *n) {
             printf("Kode harus lebih dari 0!\n");
             duplikat = 1;
         } else {
-            for (int i = 0; i < *n; i++) {
+            for (int i = 0; i < n; i++) {
                 if (d[i].kode == baru.kode) {
                     printf("Kode sudah digunakan! Masukkan kode lain.\n");
                     duplikat = 1;
@@ -67,7 +66,8 @@ void tambahData(Konten d[], int *n) {
     do {
         printf("Kanal (1 = IG Feed, 2 = IG Reels, 3 = IG Story): ");
         scanf("%d", &baru.kanal);
-        if(baru.kanal < 1 || baru.kanal > 3){
+
+        if (baru.kanal < 1 || baru.kanal > 3) {
             printf("Kanal tidak sesuai! Masukkan angka 1 sampai 3.\n");
         }
     } while (baru.kanal < 1 || baru.kanal > 3);
@@ -80,24 +80,28 @@ void tambahData(Konten d[], int *n) {
 
         tahun = baru.tgl / 10000;
         bulan = (baru.tgl / 100) % 100;
-        hari  = baru.tgl % 100;
+        hari = baru.tgl % 100;
 
         if (tahun <= 0 || bulan < 1 || bulan > 12 || hari < 1 || hari > 31) {
             printf("Format/tanggal tidak valid! Bulan harus 1-12 dan tanggal 1-31 (YYYYMMDD).\n");
         }
     } while (tahun <= 0 || bulan < 1 || bulan > 12 || hari < 1 || hari > 31);
-    
+
     do {
         printf("Status (1 = Siap Tayang, 2 = Revisi, 3 = Draft): ");
         scanf("%d", &baru.status);
-        if(baru.status < 1 || baru.status > 3){
+
+        if (baru.status < 1 || baru.status > 3) {
             printf("Status tidak sesuai! Masukkan angka 1 sampai 3.\n");
         }
     } while (baru.status < 1 || baru.status > 3);
 
-    d[*n] = baru;
-    (*n)++;
+    d[n] = baru;
+    n++;
+
     printf("Data berhasil ditambahkan.\n");
+
+    return n;
 }
 
 void tampilData(Konten d[], int n) {
@@ -140,7 +144,7 @@ void rekapData(Konten d[], int n) {
     float persenSiap = (siap * 100.0f) / n;
 
     printf("\n=== REKAP KONTEN ===\n");
-    printf("Total data  : %d / %d\n", n, MAX);
+    printf("Total data  : %d / 50\n", n);
     printf("Siap Tayang : %d\n", siap);
     printf("Revisi      : %d\n", revisi);
     printf("Draft       : %d\n", draft);
@@ -198,7 +202,7 @@ void cariKode(Konten d[], int n) {
 }
 
 int main(void) {
-    Konten data[MAX] = {
+    Konten data[50] = {
         {001, "Hari Ibu", 1, 20261204, 1},
         {002, "Hari Natal", 1, 20261201, 2},
         {003, "Announcement Libur Panjang", 2, 20261206, 3},
@@ -222,7 +226,7 @@ int main(void) {
         scanf("%d", &pilih);
 
         if (pilih == 1) {
-            tambahData(data, &jumlah);
+            jumlah = tambahData(data, jumlah);
         } else if (pilih == 2) {
             tampilData(data, jumlah);
         } else if (pilih == 3) {
