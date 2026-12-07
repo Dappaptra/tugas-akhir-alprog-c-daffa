@@ -67,16 +67,32 @@ void tambahData(Konten d[], int *n) {
     do {
         printf("Kanal (1 = IG Feed, 2 = IG Reels, 3 = IG Story): ");
         scanf("%d", &baru.kanal);
+        if(baru.kanal < 1 || baru.kanal > 3){
+            printf("Kanal tidak sesuai! Masukkan angka 1 sampai 3.\n");
+        }
     } while (baru.kanal < 1 || baru.kanal > 3);
+
+    int tahun, bulan, hari;
 
     do {
         printf("Tanggal tayang (YYYYMMDD): ");
         scanf("%d", &baru.tgl);
-    } while (baru.tgl < 19000101 || baru.tgl > 29991231);
 
+        tahun = baru.tgl / 10000;
+        bulan = (baru.tgl / 100) % 100;
+        hari  = baru.tgl % 100;
+
+        if (tahun <= 0 || bulan < 1 || bulan > 12 || hari < 1 || hari > 31) {
+            printf("Format/tanggal tidak valid! Bulan harus 1-12 dan tanggal 1-31 (YYYYMMDD).\n");
+        }
+    } while (tahun <= 0 || bulan < 1 || bulan > 12 || hari < 1 || hari > 31);
+    
     do {
         printf("Status (1 = Siap Tayang, 2 = Revisi, 3 = Draft): ");
         scanf("%d", &baru.status);
+        if(baru.status < 1 || baru.status > 3){
+            printf("Status tidak sesuai! Masukkan angka 1 sampai 3.\n");
+        }
     } while (baru.status < 1 || baru.status > 3);
 
     d[*n] = baru;
@@ -90,12 +106,12 @@ void tampilData(Konten d[], int n) {
         return;
     }
 
-    printf("\n=== DAFTAR KONTEN ===\n");
+    printf("\n============== DAFTAR KONTEN ==============\n");
     printf("No | Kode | Tgl Tayang | Kanal      | Status\n");
     printf("---------------------------------------------\n");
 
     for (int i = 0; i < n; i++) {
-        printf("%-2d | %-4d | %-10d | ", i + 1, d[i].kode, d[i].tgl);
+        printf("%-2d | %03d | %-10d | ", i + 1, d[i].kode, d[i].tgl);
         cetakInfo(1, d[i].kanal);
         printf(" | ");
         cetakInfo(2, d[i].status);
@@ -171,7 +187,7 @@ void cariKode(Konten d[], int n) {
     }
 
     if (idx != -1) {
-        printf("Ditemukan -> Kode: %d | Tgl: %d | ", d[idx].kode, d[idx].tgl);
+        printf("Ditemukan -> Kode: %03d | Tgl: %d | ", d[idx].kode, d[idx].tgl);
         cetakInfo(1, d[idx].kanal);
         printf(" | ");
         cetakInfo(2, d[idx].status);
@@ -183,18 +199,19 @@ void cariKode(Konten d[], int n) {
 
 int main(void) {
     Konten data[MAX] = {
-        {101, "", 1, 20261204, 1},
-        {102, "", 1, 20261201, 2},
-        {103, "", 2, 20261206, 3},
-        {104, "", 3, 20261210, 1},
-        {105, "", 1, 20261202, 2}
+        {001, "Hari Ibu", 1, 20261204, 1},
+        {002, "Hari Natal", 1, 20261201, 2},
+        {003, "Announcement Libur Panjang", 2, 20261206, 3},
+        {004, "QnA", 3, 20261210, 1},
+        {005, "Konten CSR", 1, 20261202, 2}
     };
 
     int jumlah = 5;
     int pilih;
 
     do {
-        printf("\n===== PUBLIKASI KONTEN DESAIN =====\n");
+        printf("\n=== Selamat Datang! Kelola Jadwal & Progres konten ===\n===== desainmu lebih rapi, cepat dan terstruktur =====\n");
+        printf("\n============== PUBLIKASI KONTEN DESAIN ===============\n");
         printf("1. Tambah data\n");
         printf("2. Tampilkan data\n");
         printf("3. Rekap status & persentase siap tayang\n");
