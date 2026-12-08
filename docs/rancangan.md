@@ -1,11 +1,17 @@
 # Rancangan Program
 
 ### 1. FLowchart
-
 ![Flowchart](Flowchartfix.jpg)
 
-### 2. Daftar Fungsi
+### 2. Rancangan Struct
+- Menggunakan typedef struct bernama Konten yang disimpan dalam array `data[50]` (kapasitas 50 data, 5 data awal contoh).
+- Kode (int): ID unik (`> 0`, tidak boleh duplikat), ditampilkan dengan format `%03d`.
+- Judul (char[120]): nama/judul konten desain, dirapikan hingga 28 karakter pada tabel.
+- Kanal (int): kategori kanal (`1 = IG Feed, 2 = IG Reels, 3 = IG Story`) via `cetakInfo()`.
+- Tgl (int): tanggal tayang format `YYYYMMDD` untuk validasi dan pengurutan Bubble Sort.
+- Status (int): status progres (`1 = Siap Tayang, 2 = Revisi, 3 = Draft`) untuk rekap dan persentase Siap Tayang.
 
+### 2. Daftar Fungsi
 Program memiliki fungsi-fungsi berikut:
 - `cetakInfo()`: menampilkan keterangan kanal publikasi atau status konten berdasarkan kode yang diberikan.
 - `tambahData()`: menambahkan data konten baru yang terdiri dari kode, judul, kanal, tanggal tayang, dan status.
@@ -16,7 +22,6 @@ Program memiliki fungsi-fungsi berikut:
 - `main()`: menjalankan program, menampilkan menu utama, menerima pilihan pengguna, dan memanggil fungsi sesuai pilihan.
 
 ### 3. Kode Program Non-Final
-Kode berikut merupakan draf awal implementasi program sebelum penyempurnaan akhir (seperti penambahan validasi input yang lebih ketat, perapihan format kolom, dan perhitungan persentase pada rekap).
 
 ```c
 #include <stdio.h>
@@ -51,27 +56,70 @@ void cetakInfo(int jenis, int nilai) {
 
 int tambahData(Konten d[], int n) {
     if (n >= 50) {
-        printf("\nKapasitas penuh!\n");
+        printf("\nKapasitas penuh! Maksimal 50 data.\n");
         return n;
     }
 
     Konten baru;
+    int duplikat;
 
     printf("\n=== TAMBAH DATA ===\n");
-    printf("Kode: ");
-    scanf("%d", &baru.kode);
+
+    do {
+        duplikat = 0;
+
+        printf("Kode (>0): ");
+        scanf("%d", &baru.kode);
+
+        if (baru.kode <= 0) {
+            printf("Kode harus lebih dari 0!\n");
+            duplikat = 1;
+        } else {
+            for (int i = 0; i < n; i++) {
+                if (d[i].kode == baru.kode) {
+                    printf("Kode sudah digunakan! Masukkan kode lain.\n");
+                    duplikat = 1;
+                    break;
+                }
+            }
+        }
+    } while (duplikat);
 
     printf("Judul Konten: ");
     scanf(" %[^\n]", baru.judul);
 
-    printf("Kanal (1 = IG Feed, 2 = IG Reels, 3 = IG Story): ");
-    scanf("%d", &baru.kanal);
+    do {
+        printf("Kanal (1 = IG Feed, 2 = IG Reels, 3 = IG Story): ");
+        scanf("%d", &baru.kanal);
 
-    printf("Tanggal tayang (YYYYMMDD): ");
-    scanf("%d", &baru.tgl);
+        if (baru.kanal < 1 || baru.kanal > 3) {
+            printf("Kanal tidak sesuai! Masukkan angka 1 sampai 3.\n");
+        }
+    } while (baru.kanal < 1 || baru.kanal > 3);
 
-    printf("Status (1 = Siap Tayang, 2 = Revisi, 3 = Draft): ");
-    scanf("%d", &baru.status);
+    int tahun, bulan, hari;
+
+    do {
+        printf("Tanggal tayang (YYYYMMDD): ");
+        scanf("%d", &baru.tgl);
+
+        tahun = baru.tgl / 10000;
+        bulan = (baru.tgl / 100) % 100;
+        hari = baru.tgl % 100;
+
+        if (tahun <= 0 || bulan < 1 || bulan > 12 || hari < 1 || hari > 31) {
+            printf("Format/tanggal tidak valid! Bulan harus 1-12 dan tanggal 1-31 (YYYYMMDD).\n");
+        }
+    } while (tahun <= 0 || bulan < 1 || bulan > 12 || hari < 1 || hari > 31);
+
+    do {
+        printf("Status (1 = Siap Tayang, 2 = Revisi, 3 = Draft): ");
+        scanf("%d", &baru.status);
+
+        if (baru.status < 1 || baru.status > 3) {
+            printf("Status tidak sesuai! Masukkan angka 1 sampai 3.\n");
+        }
+    } while (baru.status < 1 || baru.status > 3);
 
     d[n] = baru;
     n++;
@@ -86,86 +134,35 @@ void tampilData(Konten d[], int n) {
         return;
     }
 
-    printf("\n=== DAFTAR KONTEN ===\n");
+    printf("\n==========================================================================\n");
+    printf("No | Kode | Judul                        | Kanal      | Tgl Tayang | Status\n");
+    printf("--------------------------------------------------------------------------\n");
+
     for (int i = 0; i < n; i++) {
-        printf("%d. Kode: %d | Tgl: %d | ", i + 1, d[i].kode, d[i].tgl);
+        printf("%-2d | %03d  | %-28.28s | ", i + 1, d[i].kode, d[i].judul);
         cetakInfo(1, d[i].kanal);
-        printf(" | ");
+        printf("   | %-10d | ", d[i].tgl);
         cetakInfo(2, d[i].status);
         printf("\n");
     }
 }
 
 void rekapData(Konten d[], int n) {
-    if (n == 0) {
-        printf("\nData masih kosong.\n");
-        return;
-    }
-
-    int siap = 0, revisi = 0, draft = 0;
-
-    for (int i = 0; i < n; i++) {
-        if (d[i].status == 1) {
-            siap++;
-        } else if (d[i].status == 2) {
-            revisi++;
-        } else {
-            draft++;
-        }
-    }
-
-    printf("\n=== REKAP KONTEN ===\n");
-    printf("Total data  : %d\n", n);
-    printf("Siap Tayang : %d\n", siap);
-    printf("Revisi      : %d\n", revisi);
-    printf("Draft       : %d\n", draft);
+    (void)d;
+    (void)n;
+    printf("\n[Progres] Fitur rekap status & persentase siap tayang masih dalam tahap pengembangan.\n");
 }
 
 void urutTanggal(Konten d[], int n) {
-    if (n == 0) {
-        printf("\nData masih kosong.\n");
-        return;
-    }
-
-    for (int i = 0; i < n - 1; i++) {
-        for (int j = 0; j < n - 1 - i; j++) {
-            if (d[j].tgl > d[j + 1].tgl) {
-                Konten temp = d[j];
-                d[j] = d[j + 1];
-                d[j + 1] = temp;
-            }
-        }
-    }
-
-    printf("\nData berhasil diurutkan berdasarkan tanggal.\n");
-    tampilData(d, n);
+    (void)d;
+    (void)n;
+    printf("\n[Progres] Fitur pengurutan berdasarkan tanggal tayang masih dalam tahap pengembangan.\n");
 }
 
 void cariKode(Konten d[], int n) {
-    if (n == 0) {
-        printf("\nData masih kosong.\n");
-        return;
-    }
-
-    int target, ketemu = 0;
-    printf("\nMasukkan kode yang dicari: ");
-    scanf("%d", &target);
-
-    for (int i = 0; i < n; i++) {
-        if (d[i].kode == target) {
-            printf("Ditemukan -> Kode: %d | Tgl: %d | ", d[i].kode, d[i].tgl);
-            cetakInfo(1, d[i].kanal);
-            printf(" | ");
-            cetakInfo(2, d[i].status);
-            printf("\n");
-            ketemu = 1;
-            break;
-        }
-    }
-
-    if (!ketemu) {
-        printf("Kode tidak ditemukan.\n");
-    }
+    (void)d;
+    (void)n;
+    printf("\n[Progres] Fitur pencarian berdasarkan kode masih dalam tahap pengembangan.\n");
 }
 
 int main(void) {
@@ -181,14 +178,15 @@ int main(void) {
     int pilih;
 
     do {
-        printf("\n=== PUBLIKASI KONTEN DESAIN ===\n");
+        printf("\n=== Selamat Datang! Kelola Jadwal & Progres konten ===\n===== desainmu lebih rapi, cepat dan terstruktur =====\n");
+        printf("\n============== PUBLIKASI KONTEN DESAIN ===============\n");
         printf("1. Tambah data\n");
         printf("2. Tampilkan data\n");
-        printf("3. Rekap status\n");
-        printf("4. Urutkan berdasarkan tanggal\n");
+        printf("3. Rekap status & persentase siap tayang\n");
+        printf("4. Urutkan berdasarkan tanggal tayang\n");
         printf("5. Cari berdasarkan kode\n");
         printf("6. Keluar\n");
-        printf("Pilih: ");
+        printf("Pilih (1-6): ");
         scanf("%d", &pilih);
 
         if (pilih == 1) {
@@ -201,6 +199,8 @@ int main(void) {
             urutTanggal(data, jumlah);
         } else if (pilih == 5) {
             cariKode(data, jumlah);
+        } else if (pilih != 6) {
+            printf("Pilihan tidak valid (1-6).\n");
         }
 
     } while (pilih != 6);
@@ -212,21 +212,9 @@ int main(void) {
 ### 4. Kendala dan Upaya Perbaikan
 
 1. **Input kode duplikat atau tidak valid (`<= 0`)**
-   - **Kendala:** Pada draf awal, input kode belum divalidasi sehingga memungkinkan munculnya kode ganda atau nilai `<= 0`.
-   - **Upaya perbaikan:** Menambahkan pengecekan nilai `> 0` dan deteksi duplikasi pada fungsi `tambahData()` sebelum data disimpan.
+   - Kendala: Pada draf awal, input kode belum divalidasi sehingga memungkinkan munculnya kode ganda atau nilai `<= 0`.
+   - Upaya perbaikan: Menambahkan pengecekan nilai `> 0` dan deteksi duplikasi pada fungsi `tambahData()` sebelum data disimpan.
 
 2. **Validasi input kanal, status, dan tanggal (`YYYYMMDD`)**
-   - **Kendala:** Nilai kanal/status di luar pilihan `1–3` atau format tanggal yang tidak valid berpotensi diterima program.
-   - **Upaya perbaikan:** Menambahkan perulangan validasi batas nilai untuk kanal dan status serta pengecekan tahun, bulan (`1–12`), dan hari (`1–31`) pada tanggal `YYYYMMDD`.
-
-3. **Tampilan kode berawalan nol dan kerapian kolom tabel**
-   - **Kendala:** Tipe data `int` tidak mempertahankan nol di depan (`001` tercetak `1`), dan perubahan format cetak dapat menggeser garis tabel.
-   - **Upaya perbaikan:** Menggunakan format `%03d` saat menampilkan kode dan menyesuaikan spasi kolom pada `tampilData()` serta `cariKode()`.
-
-4. **Kelengkapan informasi rekap status konten**
-   - **Kendala:** Rekap awal hanya menampilkan jumlah data per status tanpa persentase konten yang siap tayang.
-   - **Upaya perbaikan:** Menambahkan perhitungan persentase konten berstatus *Siap Tayang* pada fungsi `rekapData()`.
-
-5. **Sinkronisasi perubahan saat unggah ke GitHub**
-   - **Kendala:** Proses `git push` sempat tertolak (`fetch first`) karena adanya pembaruan di repository remote atau perubahan lokal yang belum di-*commit*.
-   - **Upaya perbaikan:** Melakukan `git add .` dan `git commit` pada perubahan lokal, lalu menyinkronkannya dengan `git pull` sebelum melakukan `git push`.
+   - Kendala: Nilai kanal/status di luar pilihan `1–3` atau format tanggal yang tidak valid berpotensi diterima program.
+   - Upaya perbaikan: Menambahkan perulangan validasi batas nilai untuk kanal dan status serta pengecekan tahun, bulan (`1–12`), dan hari (`1–31`) pada tanggal `YYYYMMDD`.

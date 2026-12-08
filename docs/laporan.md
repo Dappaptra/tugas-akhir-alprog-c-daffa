@@ -1,12 +1,16 @@
-# Laporan Akhir Proyek: Penjadwalan & Pemantauan Publikasi Konten Desain
+# Laporan Akhir Proyek Penjadwalan & Pemantauan Publikasi Konten Desain
 
 ## 1. Analisis Masalah
-Pengelolaan jadwal dan status progres publikasi konten desain media sosial (seperti IG Feed, IG Reels, dan IG Story) sering kali masih dilakukan secara manual menggunakan catatan terpisah atau spreadsheet sederhana. Masalah ini umumnya dialami oleh tim atau pengelola publikasi konten/humas yang menangani banyak agenda desain sekaligus menjelang tanggal tayang.
+Pencatatan jadwal dan progres publikasi konten desain untuk IG Feed, Reels, dan Story masih sering mengandalkan catatan terpisah atau spreadsheet seadanya. Bagi anggota tim publikasi maupun pengelola humas yang memegang banyak agenda desain sekaligus, cara ini cukup merepotkan terutama saat jadwal mulai padat menjelang tanggal tayang.
 
-Pada cara manual, pengelola sering kesulitan memantau status pengerjaan (*Siap Tayang*, *Revisi*, *Draft*), mengecek jadwal tayang terdekat secara berurutan, maupun mencari data konten tertentu dengan cepat saat jumlah entri bertambah.
+Karena datanya tidak terkelola dengan rapi, pengelola jadi susah melacak status tiap konten (Siap Tayang, Revisi, atau Draft), mengurutkan jadwal tayang dari yang paling dekat, maupun mencari informasi konten tertentu secara cepat. Akibatnya, koordinasi progres konten kurang efektif dan konten yang belum beres berisiko terlewat menjelang hari publikasi.
 
 ## 2. Bukti Empathize
-Berdasarkan pengamatan langsung terhadap alur kerja pengelolaan publikasi konten desain dan dokumentasi agenda kegiatan, sering terjadi penumpukan daftar rencana konten dengan status yang berbeda-beda. Tanpa daftar yang terstruktur dan mudah disaring/diurutkan, pengelola berisiko melewatkan urutan tanggal tayang atau keliru memeriksa kesiapan konten sebelum publikasi.
+Selama terlibat langsung mengurus publikasi media sosial—baik di divisi publikasi dan desain organisasi sekolah maupun saat magang di bagian Public Relations perusahaan BUMN ada dua masalah utama yang sering dirasakan:
+
+- **Sulit melihat tenggat tayang terdekat**: Daftar jadwal yang tidak terurut bikin pengelola agak kerepotan memilah konten mana yang harus diprioritaskan ketika jumlah desain yang dikerjakan sedang banyak.
+
+- **Pencatatan kurang tertata saat jadwal padat**: Tingginya frekuensi publikasi menuntut catatan tanggal dan status kesiapan tiap konten yang jelas agar progresnya mudah dipantau dan tidak ada jadwal yang saling bertabrakan atau terlewat.
 
 ## 3. Solusi dan Batasan
 ### Solusi

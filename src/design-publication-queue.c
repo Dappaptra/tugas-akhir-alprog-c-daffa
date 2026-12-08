@@ -110,14 +110,14 @@ void tampilData(Konten d[], int n) {
         return;
     }
 
-    printf("\n============== DAFTAR KONTEN ==============\n");
-    printf("No | Kode | Tgl Tayang | Kanal      | Status\n");
-    printf("---------------------------------------------\n");
+    printf("\n==========================================================================\n");
+    printf("No | Kode | Judul                        | Kanal      | Tgl Tayang | Status\n");
+    printf("--------------------------------------------------------------------------\n");
 
     for (int i = 0; i < n; i++) {
-        printf("%-2d | %03d | %-10d | ", i + 1, d[i].kode, d[i].tgl);
+        printf("%-2d | %03d  | %-28.28s | ", i + 1, d[i].kode, d[i].judul);
         cetakInfo(1, d[i].kanal);
-        printf(" | ");
+        printf("   | %-10d | ", d[i].tgl);
         cetakInfo(2, d[i].status);
         printf("\n");
     }
@@ -191,7 +191,7 @@ void cariKode(Konten d[], int n) {
     }
 
     if (idx != -1) {
-        printf("Ditemukan -> Kode: %03d | Tgl: %d | ", d[idx].kode, d[idx].tgl);
+        printf("Ditemukan -> Kode: %03d | Judul: %s | Tgl: %d | ", d[idx].kode, d[idx].judul, d[idx].tgl);
         cetakInfo(1, d[idx].kanal);
         printf(" | ");
         cetakInfo(2, d[idx].status);
