@@ -1,7 +1,7 @@
 # Rancangan Program
 
 ### 1. FLowchart
-![Flowchart](FlowChartfixed.jpg)
+![Flowchart](flowchartfixx.jpg)
 
 ### 2. Rancangan Struct
 - Menggunakan typedef struct bernama Konten yang disimpan dalam array `data[50]` (kapasitas 50 data, 5 data awal contoh).
